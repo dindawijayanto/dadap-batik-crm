@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+:root {
+  --color-brand-brown: #3E2723;
+
+  --font-sans: "Be Vietnam Pro", sans-serif;
+  --font-serif: "Be Vietnam Pro", serif;
+  --font-mono: "Be Vietnam Pro", monospace;
+}
