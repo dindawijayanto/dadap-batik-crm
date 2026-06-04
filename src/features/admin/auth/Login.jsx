@@ -91,13 +91,6 @@ const Login = () => {
           </p>
         </div>
       </div>
-
-      {/* Decorative Ornaments (Mockup) */}
-      <div className="mt-12 flex gap-4 text-[#BDB2A7]">
-        <span className="text-xl">leaf</span>
-        <span className="text-xl">pattern</span>
-        <span className="text-xl">leaf</span>
-      </div>
     </div>
   );
 };
