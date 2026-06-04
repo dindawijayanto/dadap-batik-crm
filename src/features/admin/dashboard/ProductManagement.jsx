@@ -101,8 +101,9 @@ const ProductManagement = () => {
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="bg-[#FAF9F5] border-b border-gray-200 text-[11px] font-bold tracking-wider text-gray-400 uppercase">
-                <th className="py-4 px-6 w-[40%]">Product Name</th>
-                <th className="py-4 px-6">Category</th>
+                <th className="py-4 px-6 w-[35%]">Product Name</th>
+                <th className="py-4 px-6">Technique</th>
+                <th className="py-4 px-6">Price</th>
                 <th className="py-4 px-6">Stock</th>
                 <th className="py-4 px-6">Status</th>
                 <th className="py-4 px-6 text-center w-[15%]">Actions</th>
@@ -111,20 +112,19 @@ const ProductManagement = () => {
             <tbody className="divide-y divide-gray-100 text-sm text-[#3E2723]">
               {loading ? (
                 <tr>
-                  <td colSpan="5" className="text-center py-12 text-gray-400">Loading your beautiful collection...</td>
+                  <td colSpan="6" className="text-center py-12 text-gray-400">Loading your beautiful collection...</td>
                 </tr>
-              ) : displayedProducts.length === 0 ? ( // Pengecekan menggunakan displayedProducts
+              ) : displayedProducts.length === 0 ? ( 
                 <tr>
-                  <td colSpan="5" className="text-center py-12 text-gray-400">No products found in this section.</td>
+                  <td colSpan="6" className="text-center py-12 text-gray-400">No products found in this section.</td>
                 </tr>
               ) : (
-                // Looping menggunakan displayedProducts, bukan products
                 displayedProducts.map((product) => {
                   const primaryImg = product.product_images?.find(img => img.is_primary)?.storage_path;
                   
                   return (
                     <tr key={product.id} className="hover:bg-[#FAF9F5]/40 transition-colors">
-                      {/* Product Name & SKU */}
+                      {/* Product Name */}
                       <td className="py-5 px-6 flex items-center gap-4">
                         <div className="w-14 h-14 bg-gray-100 rounded-xl border border-gray-200 flex items-center justify-center overflow-hidden flex-shrink-0">
                           {primaryImg ? (
@@ -137,12 +137,18 @@ const ProductManagement = () => {
                         </div>
                         <div>
                           <p className="font-semibold text-base text-gray-800">{product.name}</p>
-                          <p className="text-xs text-gray-400 font-medium mt-0.5">ID: {product.sku_id || 'N/A'}</p>
                         </div>
                       </td>
 
-                      {/* Category */}
-                      <td className="py-5 px-6 font-medium text-gray-600">{product.category || 'Uncategorized'}</td>
+                      {/* Technique */}
+                      <td className="py-5 px-6 font-medium text-gray-600">
+                        {product.production_technique || '-'}
+                      </td>
+
+                      {/* Price */}
+                      <td className="py-5 px-6 font-medium text-gray-600">
+                        Rp {product.base_price?.toLocaleString('id-ID') || '0'}
+                      </td>
 
                       {/* Stock */}
                       <td className="py-5 px-6 font-semibold text-gray-700">{product.stock_qty}</td>
@@ -181,7 +187,6 @@ const ProductManagement = () => {
 
         {/* Table Footer / Pagination Controls */}
         <div className="bg-[#FAF9F5] border-t border-gray-200 px-6 py-4 flex items-center justify-between text-xs text-gray-500 font-medium">
-          {/* Ubah juga hitungan total berdasarkan item yang sedang aktif di tab */}
           <span>Showing {loading ? 0 : displayedProducts.length} items in this section</span>
           <div className="flex gap-2">
             <button className="px-4 py-2 border border-gray-200 bg-white rounded-lg hover:bg-gray-50 transition-colors shadow-sm text-gray-600 font-semibold disabled:opacity-50">Previous</button>

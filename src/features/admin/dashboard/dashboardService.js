@@ -1,15 +1,16 @@
 import { supabase } from '../../../services/supabase/supabaseClient';
 
 export const getAdminProducts = async () => {
-  // Kita join ke table product_images untuk mengambil gambar thumbnail yang is_primary = true
+  // Kita sesuaikan query-nya dengan struktur tabel terbaru
   const { data, error } = await supabase
     .from('products')
     .select(`
       id,
-      sku_id,
       name,
-      category,
+      base_price,
+      production_technique,
       stock_qty,
+      is_published,
       product_images (
         storage_path,
         is_primary
