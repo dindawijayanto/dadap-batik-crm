@@ -60,7 +60,17 @@ const ProductForm = () => {
 
   const handleFileChange = (e) => {
     if (e.target.files) {
-      setImageFiles(Array.from(e.target.files));
+      const filesArray = Array.from(e.target.files);
+      const MAX_FILE_SIZE = 5 * 1024 * 1024;
+      const validFiles = filesArray.filter(file => {
+        if (file.size > MAX_FILE_SIZE) {
+          alert(`⚠️ Gambar "${file.name}" ditolak karena ukurannya melebihi 5MB.`);
+          return false;
+        }
+        return true;
+      });
+
+      setImageFiles(validFiles);
     }
   };
 
@@ -264,6 +274,8 @@ const ProductForm = () => {
               />
               <span className="text-2xl block mb-2">☁️</span>
               <p className="text-xs font-semibold text-gray-600">Drag and drop images</p>
+              {/* Tambahkan baris ini untuk instruksi UX */}
+              <p className="text-[10px] text-gray-400 mt-1">PNG, JPG, WEBP (Max. 5MB per image)</p>
             </div>
             
             {(imageFiles.length > 0 || existingImages.length > 0) && (
