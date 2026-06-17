@@ -205,7 +205,7 @@ const ProductForm = () => {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold text-gray-400 uppercase mb-2">Ukuran Kain</label>
+                <label className="block text-xs font-bold text-gray-400 uppercase mb-2">Ukuran</label>
                 <input 
                   type="text" name="dimensions" value={formData.dimensions} onChange={handleChange} placeholder="e.g., 1.5m x 2m"
                   className="w-full p-3 bg-[#FCFBF8] border border-gray-200 rounded-xl outline-none focus:border-[#3E2723]"
@@ -221,6 +221,8 @@ const ProductForm = () => {
                 >
                   <option value="Batik Tulis">Batik Tulis</option>
                   <option value="Batik Cap">Batik Cap</option>
+                  <option value="Batik Kombinasi">Batik Kombinasi</option>
+                  <option value="Product Fashion">Product Fashion</option>
                 </select>
               </div>
             </div>
